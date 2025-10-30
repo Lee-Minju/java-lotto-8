@@ -1,7 +1,5 @@
 package lotto;
 
-import javax.swing.plaf.nimbus.NimbusLookAndFeel;
-
 public class Purchase {
     private final int money;
 
@@ -23,7 +21,6 @@ public class Purchase {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입할 금액은 1,000원 단위의 숫자여야 합니다.");
         }
-
     }
 
     private void validatePositive(int purchaseAmount) {
