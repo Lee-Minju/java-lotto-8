@@ -26,10 +26,6 @@ public class Purchase {
     }
 
     private void validateIntRange(long purchaseAmount) {
-        if(purchaseAmount < intMaxValue) {
-            throw new IllegalArgumentException("[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.");
-        }
-
         if(purchaseAmount < 1) {
             throw new IllegalArgumentException("[ERROR] 구입할 금액은 1,000원 단위의 양의 정수여야 합니다.");
         }
