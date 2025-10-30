@@ -3,6 +3,7 @@ package lotto;
 import org.junit.jupiter.api.DisplayName;
 
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -22,11 +23,12 @@ public class PurchaseTest {
 
     @DisplayName("int 단위를 넘어서는 구입 금액 입력에 예외가 발생한다.")
     @ParameterizedTest
-    @ValueSource(strings = {intMaxOver, intMinOver})
-    void 정수최대범위초과_테스트(String purchaseInput) {
+    @CsvSource(value = {intMaxOver + ":[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.",
+            intMinOver + ":[ERROR] 구입할 금액은 1,000원 단위의 양의 정수여야 합니다."}, delimiter = ':')
+    void 정수최대범위초과_테스트(String purchaseInput, String expected) {
         assertThatThrownBy(() -> new Purchase(purchaseInput))
                 .isInstanceOf(IllegalArgumentException.class)
-                .message().isEqualTo("[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.");
+                .message().isEqualTo(expected);
     }
 
 
