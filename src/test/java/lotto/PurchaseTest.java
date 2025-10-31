@@ -2,10 +2,12 @@ package lotto;
 
 import org.junit.jupiter.api.DisplayName;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class PurchaseTest {
@@ -48,5 +50,13 @@ public class PurchaseTest {
         assertThatThrownBy(() -> new Purchase(purchaseInput))
                 .isInstanceOf(IllegalArgumentException.class)
                 .message().isEqualTo("[ERROR] 구입할 금액은 1,000원 단위여야 합니다.");
+    }
+
+    @DisplayName("구입한 금액에 따라 1,000원에 한장 단위로 로또 장수를 반환한다.")
+    @Test
+    void 로또_발매횟수_반환_테스트() {
+        Purchase testPurchase = new Purchase("5000");
+
+        assertThat(testPurchase.numberOfPieces()).isEqualTo(5);
     }
 }
