@@ -15,6 +15,16 @@ public class WinningNumber {
         this.bonus = Integer.parseInt(bonusInput);
     }
 
+    public Result checkMatch(Lotto lotto) {
+        int matchCount = 0;
+        for(int number : winningLotto.numbers()) {
+            if(lotto.contains(number)) {
+                matchCount++;
+            }
+        }
+        return (Result.valueOf(matchCount, lotto.contains(bonus)));
+    }
+
     private void validateWinning(String[] winningInput) {
         try {
             for (String number : winningInput) {

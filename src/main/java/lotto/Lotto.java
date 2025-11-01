@@ -16,6 +16,10 @@ public class Lotto {
         return this.numbers.contains(number);
     }
 
+    public List<Integer> numbers() {
+        return List.copyOf(this.numbers);
+    }
+
     private void validate(List<Integer> numbers) {
         validateSize(numbers.size());
         validateDistinct(numbers);

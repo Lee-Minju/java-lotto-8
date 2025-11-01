@@ -18,19 +18,19 @@ public class WinningNumberTest {
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 6)), new WinningNumber("1,2,3,4,5,6", "7"),
                         Result.FIRST),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 7)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.SECOND),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.THIRD),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.FOURTH),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.FIFTH),
                 Arguments.arguments(new Lotto(List.of(1, 2, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.NONE),
                 Arguments.arguments(new Lotto(List.of(1, 12, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST),
+                        Result.NONE),
                 Arguments.arguments(new Lotto(List.of(11, 12, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
-                        Result.FIRST)
+                        Result.NONE)
         );
     }
 
