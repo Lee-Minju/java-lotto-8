@@ -21,7 +21,7 @@ public class WinningNumberTest {
         int testBonus = 7;
         assertThatThrownBy(() -> new WinningNumber(input, testBonus))
                 .isInstanceOf(IllegalArgumentException.class)
-                .message().isEqualTo("[ERROR] 당첨 번호에 문자는 포함 될 수 없습니다. 1~45ㅡ이 숫자를 입력해 주세요.");
+                .message().isEqualTo("[ERROR] 당첨 번호는 1~45의 숫자여야 합니다.");
     }
 
     @DisplayName("당첨 번호 입력에 int 범위를 넘어서는 숫자가 있다면 예외가 발생한다.")
