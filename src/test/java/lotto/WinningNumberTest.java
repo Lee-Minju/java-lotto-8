@@ -1,13 +1,39 @@
 package lotto;
 
+import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class WinningNumberTest {
+    static Stream<Arguments> argumentForCheckMatch() {
+        return Stream.of(
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 6)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 7)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 2, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(1, 12, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST),
+                Arguments.arguments(new Lotto(List.of(11, 12, 13, 14, 15, 16)), new WinningNumber("1,2,3,4,5,6", "7"),
+                        Result.FIRST)
+        );
+    }
+
     @DisplayName("당첨번호 입력에 문자가 포함되면 예외가 발생한다.")
     @ParameterizedTest
     @ValueSource(strings = {
@@ -62,5 +88,14 @@ public class WinningNumberTest {
         assertThatThrownBy(() -> new WinningNumber(testWinning, testBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .message().isEqualTo("[ERROR] 보너스 번호는 당첨 번호와 중복 될 수 없습니다.");
+    }
+
+    @DisplayName("로또에 따라 당첨 결과(등수)를 반환한다.")
+    @ParameterizedTest
+    @MethodSource("argumentForCheckMatch")
+    void 로또에_따라_당첨_등수_반환_테스트(Lotto lotto, WinningNumber winningNumber, Result expected) {
+        Result actual = winningNumber.checkMatch(lotto);
+
+        assertThat(actual).isEqualTo(expected);
     }
 }
