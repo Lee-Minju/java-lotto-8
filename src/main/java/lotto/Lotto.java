@@ -12,6 +12,10 @@ public class Lotto {
         this.numbers = numbers;
     }
 
+    public boolean contains(int number) {
+        return this.numbers.contains(number);
+    }
+
     private void validate(List<Integer> numbers) {
         validateSize(numbers.size());
         validateDistinct(numbers);
@@ -33,13 +37,13 @@ public class Lotto {
     }
 
     private void validateRange(List<Integer> numbers) {
-        for(int number : numbers) {
+        for (int number : numbers) {
             isOutOfRange(number);
         }
     }
 
     private void isOutOfRange(int number) {
-        if(number < 1 || number > 45) {
+        if (number < 1 || number > 45) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 사이의 숫자여야 합니다.");
         }
     }
