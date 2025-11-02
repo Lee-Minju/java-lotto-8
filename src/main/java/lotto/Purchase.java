@@ -17,7 +17,7 @@ public class Purchase {
 
     public double yield(long prize) {
         double rate = prize / (double)money;
-        return (Math.round(rate * 10000)) / 100.00;
+        return (Math.round(rate * 1000)) / 10.0;
     }
 
     private void validate(String purchaseInput) {
