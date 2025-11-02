@@ -1,15 +1,19 @@
 package lotto;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Lottos {
     private final List<Lotto> lottos = new ArrayList<>();
+    private HashMap<Result, Integer> results = new HashMap<>();
 
     Lottos(int amount, NumberGenerator numberGenerator) {
-        for(int i = 0; i < amount; i++) {
+        for (int i = 0; i < amount; i++) {
             lottos.add(makeLotto(numberGenerator));
         }
+        clearResults();
     }
 
     public int amount() {
@@ -17,12 +21,35 @@ public class Lottos {
     }
 
     public long prize(WinningNumber winningNumber) {
+        updateResults(winningNumber);
         long prize = 0;
-        for(Lotto lotto : lottos) {
-            Result rank = winningNumber.checkMatch(lotto);
-            prize += rank.prize();
+        for (Result rank : Result.values()) {
+            prize += (rank.prize() * results.get(rank));
         }
         return prize;
+    }
+
+    public Map<Result, Integer> results(WinningNumber winningNumber) {
+        updateResults(winningNumber);
+        return Map.copyOf(this.results);
+    }
+
+    private void updateResults(WinningNumber winningNumber) {
+        clearResults();
+        for (Lotto lotto : lottos) {
+            Result rank = winningNumber.checkMatch(lotto);
+            addCount(rank);
+        }
+    }
+
+    private void addCount(Result rank) {
+        results.put(rank, results.get(rank) + 1);
+    }
+
+    private void clearResults() {
+        for (Result rank : Result.values()) {
+            results.put(rank, 0);
+        }
     }
 
     private Lotto makeLotto(NumberGenerator numberGenerator) {
