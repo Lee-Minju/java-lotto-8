@@ -7,6 +7,10 @@ import java.util.Map;
 public class OutputView {
     private final NumberFormat nf = NumberFormat.getInstance();
 
+    public void showError(String errorMessage) {
+        System.out.println(errorMessage);
+    }
+
     public void showLottos(List<List<Integer>> lottos) {
         System.out.println("\n" + lottos.size() + "개를 구매했습니다.");
         for (List<Integer> numbers : lottos) {
