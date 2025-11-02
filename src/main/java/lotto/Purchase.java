@@ -15,6 +15,11 @@ public class Purchase {
         return (this.money / LOTTO_UNIT);
     }
 
+    public double yield(long prize) {
+        double rate = prize / (double)money;
+        return (Math.round(rate * 10000)) / 100.00;
+    }
+
     private void validate(String purchaseInput) {
         validateNumber(purchaseInput);
         long purchaseAmount = convertLong(purchaseInput);
