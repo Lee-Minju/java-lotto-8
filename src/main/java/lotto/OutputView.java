@@ -29,7 +29,7 @@ public class OutputView {
 
     public void showResults(Map<Result, Integer> matchingResult, double yield) {
         System.out.println("\n당첨 통계\n---");
-        for (int i = matchingResult.size(); i >= 0; i--) {
+        for (int i = matchingResult.size()-1; i >= 0; i--) {
             Result rank = Result.values()[i];
             if (rank.equals(Result.NONE)) {
                 continue;
