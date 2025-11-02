@@ -59,4 +59,14 @@ public class PurchaseTest {
 
         assertThat(testPurchase.numberOfPieces()).isEqualTo(5);
     }
+
+    @DisplayName("총 상금을 구매한 금액과 비교해서 수익률을 계산한다.")
+    @ParameterizedTest
+    @CsvSource(value = {"1000000:10000.00", "10000:100.00", "5000:50.00"})
+    void 수익률_계산_테스트(long prize, double expected) {
+        Purchase testPurchase = new Purchase("10000");
+        double actual = testPurchase.yield(prize);
+
+        assertThat(actual).isEqualTo(expected);
+    }
 }
