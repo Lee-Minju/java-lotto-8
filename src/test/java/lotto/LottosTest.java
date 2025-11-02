@@ -4,10 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class LottosTest {
     private static final WinningNumber testWinningNumber = new WinningNumber("1,2,3,4,5,6", "7");
@@ -34,5 +37,14 @@ public class LottosTest {
         Long actual = testLottos.prize(testWinningNumber);
 
         assertThat(actual).isEqualTo(expected);
+    }
+
+    @DisplayName("당첨 번호에 따른 로또 결과를 계산한다.")
+    @ParameterizedTest
+    @CsvSource(value = {"FIRST:1", "SECOND:1", "THIRD:0", "FOURTH:1", "FIFTH:0", "NONE:0"}, delimiter = ':')
+    void 당첨_결과_테스트(Result rank, int count) {
+        Map<Result, Integer> testResults = testLottos.results(testWinningNumber);
+
+        assertThat(testResults.get(rank)).isEqualTo(count);
     }
 }
