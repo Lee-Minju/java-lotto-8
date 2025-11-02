@@ -62,9 +62,9 @@ public class PurchaseTest {
 
     @DisplayName("총 상금을 구매한 금액과 비교해서 수익률을 계산한다.")
     @ParameterizedTest
-    @CsvSource(value = {"1000000:10000.00", "10000:100.00", "5000:50.00"})
+    @CsvSource(value = {"100000:100.00", "50000:50.00", "11256:11.26"}, delimiter = ':')
     void 수익률_계산_테스트(long prize, double expected) {
-        Purchase testPurchase = new Purchase("10000");
+        Purchase testPurchase = new Purchase("100000");
         double actual = testPurchase.yield(prize);
 
         assertThat(actual).isEqualTo(expected);
