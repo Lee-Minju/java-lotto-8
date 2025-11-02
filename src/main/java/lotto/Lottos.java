@@ -16,6 +16,15 @@ public class Lottos {
         return this.lottos.size();
     }
 
+    public long prize(WinningNumber winningNumber) {
+        long prize = 0;
+        for(Lotto lotto : lottos) {
+            Result rank = winningNumber.checkMatch(lotto);
+            prize += rank.prize();
+        }
+        return prize;
+    }
+
     private Lotto makeLotto(NumberGenerator numberGenerator) {
         return (new Lotto(numberGenerator.generateNumbers()));
     }
