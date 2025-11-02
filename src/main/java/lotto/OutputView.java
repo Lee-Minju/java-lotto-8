@@ -3,6 +3,7 @@ package lotto;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.StringJoiner;
 
 public class OutputView {
     private final NumberFormat nf = NumberFormat.getInstance();
@@ -19,12 +20,11 @@ public class OutputView {
     }
 
     private String makeListFormat(List<Integer> numbers) {
-        StringBuilder sb = new StringBuilder();
-        for (int number : numbers) {
-            sb.append(number);
+        StringJoiner sj = new StringJoiner(", ");
+        for(int number : numbers) {
+            sj.add(String.valueOf(number));
         }
-        String format = String.join(sb.toString(), ", ");
-        return ("[" + format + "]");
+        return ("[" + sj + "]");
     }
 
     public void showResults(Map<Result, Integer> matchingResult, double yield) {

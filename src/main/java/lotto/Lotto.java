@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -17,7 +19,9 @@ public class Lotto {
     }
 
     public List<Integer> numbers() {
-        return List.copyOf(this.numbers);
+        List<Integer> copy = new ArrayList<>(this.numbers);
+        Collections.sort(copy);
+        return copy;
     }
 
     private void validate(List<Integer> numbers) {
