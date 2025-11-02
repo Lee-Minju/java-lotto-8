@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,14 @@ public class Lottos {
             lottos.add(makeLotto(numberGenerator));
         }
         clearResults();
+    }
+
+    public List<List<Integer>> lottos() {
+        List<List<Integer>> valuesOfLottos = new ArrayList<>();
+        for(Lotto lotto : lottos) {
+            valuesOfLottos.add(lotto.numbers());
+        }
+        return valuesOfLottos;
     }
 
     public int amount() {

@@ -35,6 +35,10 @@ public enum Result {
     }
 
     public long prize() {
-        return this.prize;
+        return Long.valueOf(this.prize);
+    }
+
+    public int matchCount() {
+        return Integer.valueOf(this.matchCount);
     }
 }
