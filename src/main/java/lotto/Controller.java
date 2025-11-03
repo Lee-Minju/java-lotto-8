@@ -6,19 +6,17 @@ public class Controller {
     private final InputView inputView;
     private final OutputView outputView;
     private final LottoService lottoService;
-    private final NumberGenerator numberGenerator;
 
-    Controller(InputView inputView, OutputView outputView, LottoService lottoService, NumberGenerator numberGenerator) {
+    Controller(InputView inputView, OutputView outputView, LottoService lottoService) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.lottoService = lottoService;
-        this.numberGenerator = numberGenerator;
     }
 
     public void run() {
         Purchase purchase = makePurchase();
-        Lottos lottos = new Lottos(purchase.numberOfPieces(), numberGenerator);
-        outputView.showLottos(lottos.lottos());
+        Lottos lottos = lottoService.generateLottos(purchase);
+        outputView.showLottos(lottoService.generateLottosDto(lottos));
 
         WinningNumber winningNumber = makeWinningNumber();
         BonusNumber bonusNumber = makeBonusNumber(winningNumber);

@@ -1,9 +1,30 @@
 package lotto;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 public class LottoService {
+    private final NumberGenerator numberGenerator;
+
+    LottoService(NumberGenerator numberGenerator) {
+        this.numberGenerator = numberGenerator;
+    }
+
+    public Lottos generateLottos(Purchase purchase) {
+        return new Lottos(purchase.numberOfPieces(), numberGenerator);
+    }
+
+    public LottosDto generateLottosDto(Lottos lottos) {
+        int amount = lottos.lottos().size();
+        List<List<Integer>> valuesOfLottos = new ArrayList<>();
+        for (Lotto lotto : lottos.lottos()) { // getLottos() (3번에서 추가)
+            valuesOfLottos.add(lotto.numbers());
+        }
+        return new LottosDto(amount, valuesOfLottos);
+    }
+
     public LottoResultDto calculateResults(Lottos lottos, WinningNumber winningNumber,
                                            BonusNumber bonusNumber, Purchase purchase) {
         Map<Result, Integer> matchResults = calculateMatch(winningNumber, bonusNumber, lottos);

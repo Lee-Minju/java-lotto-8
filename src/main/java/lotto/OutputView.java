@@ -12,10 +12,10 @@ public class OutputView {
         System.out.println(errorMessage);
     }
 
-    public void showLottos(List<Lotto> lottos) {
-        System.out.println("\n" + lottos.size() + "개를 구매했습니다.");
-        for (Lotto lotto : lottos) {
-            System.out.println(makeListFormat(lotto.numbers()));
+    public void showLottos(LottosDto lottosDto) {
+        System.out.println("\n" + lottosDto.amount() + "개를 구매했습니다.");
+        for (List<Integer> numbers: lottosDto.lottos()) {
+            System.out.println(makeListFormat(numbers));
         }
     }
 
