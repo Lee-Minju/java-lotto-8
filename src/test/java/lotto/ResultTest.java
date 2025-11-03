@@ -1,10 +1,11 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import lotto.domain.Result;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class ResultTest {
     @DisplayName("당첨 개수와 보너스 번호 일치 유무에 따라 등수를 반환한다.")

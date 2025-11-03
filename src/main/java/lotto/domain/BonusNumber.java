@@ -1,9 +1,9 @@
-package lotto;
+package lotto.domain;
 
 public class BonusNumber {
     private final int number;
 
-    BonusNumber(String numberInput, WinningNumber winningNumber) {
+    public BonusNumber(String numberInput, WinningNumber winningNumber) {
         validate(numberInput, winningNumber);
         this.number = Integer.parseInt(numberInput.trim());
     }

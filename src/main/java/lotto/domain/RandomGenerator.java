@@ -1,9 +1,9 @@
-package lotto;
-
-import java.util.List;
+package lotto.domain;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 import static camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange;
+
+import java.util.List;
 
 public class RandomGenerator implements NumberGenerator {
     private static final int LOTTO_MIN_VALUE = 1;

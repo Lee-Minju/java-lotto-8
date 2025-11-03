@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.List;
 public class WinningNumber {
     private final Lotto winningLotto;
 
-    WinningNumber(String winningInput) {
+    public WinningNumber(String winningInput) {
         try {
             String[] split = winningInput.split(",");
             validateWinning(split);
@@ -23,8 +23,8 @@ public class WinningNumber {
 
     public int countMatches(Lotto lotto) {
         int matchCount = 0;
-        for(int number : winningLotto.numbers()) {
-            if(lotto.contains(number)) {
+        for (int number : winningLotto.numbers()) {
+            if (lotto.contains(number)) {
                 matchCount++;
             }
         }

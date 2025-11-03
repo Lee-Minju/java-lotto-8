@@ -1,13 +1,20 @@
-package lotto;
+package lotto.controller;
 
-import java.util.Map;
+import lotto.domain.BonusNumber;
+import lotto.domain.Lottos;
+import lotto.domain.Purchase;
+import lotto.domain.WinningNumber;
+import lotto.dto.LottoResultDto;
+import lotto.service.LottoService;
+import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class Controller {
     private final InputView inputView;
     private final OutputView outputView;
     private final LottoService lottoService;
 
-    Controller(InputView inputView, OutputView outputView, LottoService lottoService) {
+    public Controller(InputView inputView, OutputView outputView, LottoService lottoService) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.lottoService = lottoService;

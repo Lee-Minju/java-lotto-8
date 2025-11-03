@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public enum Result {
     FIRST(6, false, 2000000000L),
@@ -26,8 +26,8 @@ public enum Result {
         if (matchCount == THIRD.matchCount) {
             return THIRD;
         }
-        for(Result rank : values()) {
-            if(rank.matchCount == matchCount) {
+        for (Result rank : values()) {
+            if (rank.matchCount == matchCount) {
                 return rank;
             }
         }

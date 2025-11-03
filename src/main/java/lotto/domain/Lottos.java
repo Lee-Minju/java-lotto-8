@@ -1,15 +1,12 @@
-package lotto;
+package lotto.domain;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Lottos {
     private final List<Lotto> lottos = new ArrayList<>();
 
-    Lottos(int amount, NumberGenerator numberGenerator) {
+    public Lottos(int amount, NumberGenerator numberGenerator) {
         for (int i = 0; i < amount; i++) {
             lottos.add(makeLotto(numberGenerator));
         }

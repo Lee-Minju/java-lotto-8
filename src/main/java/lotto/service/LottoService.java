@@ -1,14 +1,23 @@
-package lotto;
+package lotto.service;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import lotto.domain.BonusNumber;
+import lotto.domain.Lotto;
+import lotto.domain.Lottos;
+import lotto.domain.NumberGenerator;
+import lotto.domain.Purchase;
+import lotto.domain.Result;
+import lotto.domain.WinningNumber;
+import lotto.dto.LottoResultDto;
+import lotto.dto.LottosDto;
 
 public class LottoService {
     private final NumberGenerator numberGenerator;
 
-    LottoService(NumberGenerator numberGenerator) {
+    public LottoService(NumberGenerator numberGenerator) {
         this.numberGenerator = numberGenerator;
     }
 
@@ -19,7 +28,7 @@ public class LottoService {
     public LottosDto generateLottosDto(Lottos lottos) {
         int amount = lottos.amount();
         List<List<Integer>> valuesOfLottos = new ArrayList<>();
-        for (Lotto lotto : lottos.lottos()) { // getLottos() (3번에서 추가)
+        for (Lotto lotto : lottos.lottos()) {
             valuesOfLottos.add(lotto.numbers());
         }
         return new LottosDto(amount, valuesOfLottos);

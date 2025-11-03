@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public class Purchase {
     private static final int INT_MAX_VALUE = Integer.MAX_VALUE;
@@ -6,7 +6,7 @@ public class Purchase {
 
     private final int money;
 
-    Purchase(String purchaseInput) {
+    public Purchase(String purchaseInput) {
         validate(purchaseInput.trim());
         this.money = convertInt(purchaseInput.trim());
     }
@@ -35,16 +35,16 @@ public class Purchase {
     }
 
     private void validateIntRange(long purchaseAmount) {
-        if(purchaseAmount < 1) {
+        if (purchaseAmount < 1) {
             throw new IllegalArgumentException("[ERROR] 구입할 금액은 1,000원 단위의 양의 정수여야 합니다.");
         }
-        if(purchaseAmount > INT_MAX_VALUE) {
+        if (purchaseAmount > INT_MAX_VALUE) {
             throw new IllegalArgumentException("[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.");
         }
     }
 
     private void validateFormat(long purchaseAmount) {
-        if((purchaseAmount % 1000) != 0) {
+        if ((purchaseAmount % LOTTO_UNIT) != 0) {
             throw new IllegalArgumentException("[ERROR] 구입할 금액은 1,000원 단위여야 합니다.");
         }
     }

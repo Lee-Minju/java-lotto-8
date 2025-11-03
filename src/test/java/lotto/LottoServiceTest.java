@@ -4,6 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
+import lotto.domain.BonusNumber;
+import lotto.domain.Lottos;
+import lotto.domain.Purchase;
+import lotto.domain.Result;
+import lotto.domain.WinningNumber;
+import lotto.dto.LottoResultDto;
+import lotto.service.LottoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,7 +32,7 @@ public class LottoServiceTest {
         Lottos testLottos = new Lottos(testPurchase.numberOfPieces(), testGenerator);
 
         testService = new LottoService(testGenerator);
-        testResult = testService.calculateResults(testLottos,testWinningNumber, testBonusNumber, testPurchase);
+        testResult = testService.calculateResults(testLottos, testWinningNumber, testBonusNumber, testPurchase);
     }
 
     @DisplayName("로또 결과에 알맞는 상금을 오류없이 계산한다.")
@@ -49,7 +56,8 @@ public class LottoServiceTest {
     @DisplayName("총 상금을 구매한 금액과 비교해서 수익률을 계산한다.")
     @Test
     void 수익률_계산_테스트() {
-        double expected = (Result.FIRST.prize() + Result.SECOND.prize() + Result.FOURTH.prize()) / (double)testPurchase.money();
+        double expected =
+                (Result.FIRST.prize() + Result.SECOND.prize() + Result.FOURTH.prize()) / (double) testPurchase.money();
         double actual = testResult.yield();
         assertThat(actual).isEqualTo(Math.round(expected * 1000) / 10.0);
     }

@@ -1,5 +1,12 @@
 package lotto;
 
+import lotto.controller.Controller;
+import lotto.domain.NumberGenerator;
+import lotto.domain.RandomGenerator;
+import lotto.service.LottoService;
+import lotto.view.InputView;
+import lotto.view.OutputView;
+
 public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
