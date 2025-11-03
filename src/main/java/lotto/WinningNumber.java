@@ -7,9 +7,13 @@ public class WinningNumber {
     private final Lotto winningLotto;
 
     WinningNumber(String winningInput) {
-        String[] split = winningInput.split(",");
-        validateWinning(split);
-        this.winningLotto = new Lotto(parse(split));
+        try {
+            String[] split = winningInput.split(",");
+            validateWinning(split);
+            this.winningLotto = new Lotto(parse(split));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(e.getMessage().replaceAll("로또", "당첨"));
+        }
     }
 
     public boolean contains(int number) {

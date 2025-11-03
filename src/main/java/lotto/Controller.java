@@ -38,7 +38,7 @@ public class Controller {
         try {
             return new WinningNumber(inputView.askWinningNumber());
         } catch (IllegalArgumentException e) {
-            outputView.showError(e.getMessage().replaceAll("로또", "당첨"));
+            outputView.showError(e.getMessage());
             return makeWinningNumber();
         }
     }
