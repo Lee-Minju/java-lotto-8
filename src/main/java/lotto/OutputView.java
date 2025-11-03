@@ -12,10 +12,10 @@ public class OutputView {
         System.out.println(errorMessage);
     }
 
-    public void showLottos(List<List<Integer>> lottos) {
+    public void showLottos(List<Lotto> lottos) {
         System.out.println("\n" + lottos.size() + "개를 구매했습니다.");
-        for (List<Integer> numbers : lottos) {
-            System.out.println(makeListFormat(numbers));
+        for (Lotto lotto : lottos) {
+            System.out.println(makeListFormat(lotto.numbers()));
         }
     }
 
@@ -27,7 +27,8 @@ public class OutputView {
         return ("[" + sj + "]");
     }
 
-    public void showResults(Map<Result, Integer> matchingResult, double yield) {
+    public void showResults(LottoResultDto resultDto) {
+        Map<Result, Integer> matchingResult = resultDto.matchResults();
         System.out.println("\n당첨 통계\n---");
         for (int i = matchingResult.size()-1; i >= 0; i--) {
             Result rank = Result.values()[i];
@@ -36,7 +37,7 @@ public class OutputView {
             }
             System.out.println(makeResultFormat(rank, matchingResult.get(rank)));
         }
-        System.out.println("총 수익률은 " + yield + "%입니다.");
+        System.out.println("총 수익률은 " + resultDto.yield() + "%입니다.");
     }
 
     private String makeResultFormat(Result rank, int count) {

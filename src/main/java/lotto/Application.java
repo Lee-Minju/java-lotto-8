@@ -5,7 +5,8 @@ public class Application {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
         NumberGenerator numberGenerator = new RandomGenerator();
-        Controller controller = new Controller(inputView, outputView, numberGenerator);
+        LottoService lottoService = new LottoService();
+        Controller controller = new Controller(inputView, outputView, lottoService, numberGenerator);
         controller.run();
     }
 }
