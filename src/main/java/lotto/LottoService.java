@@ -17,7 +17,7 @@ public class LottoService {
     }
 
     public LottosDto generateLottosDto(Lottos lottos) {
-        int amount = lottos.lottos().size();
+        int amount = lottos.amount();
         List<List<Integer>> valuesOfLottos = new ArrayList<>();
         for (Lotto lotto : lottos.lottos()) { // getLottos() (3번에서 추가)
             valuesOfLottos.add(lotto.numbers());
