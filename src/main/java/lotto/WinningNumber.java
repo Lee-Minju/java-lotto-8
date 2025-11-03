@@ -30,7 +30,7 @@ public class WinningNumber {
     private void validateWinning(String[] winningInput) {
         try {
             for (String number : winningInput) {
-                Integer.parseInt(number);
+                Integer.parseInt(number.trim());
             }
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45의 숫자여야 합니다.");
@@ -40,7 +40,7 @@ public class WinningNumber {
     private List<Integer> parse(String[] winningInput) {
         List<Integer> winningLottoInput = new ArrayList<>();
         for (String number : winningInput) {
-            int converted = Integer.parseInt(number);
+            int converted = Integer.parseInt(number.trim());
             winningLottoInput.add(converted);
         }
         return winningLottoInput;

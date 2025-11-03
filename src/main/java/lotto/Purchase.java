@@ -7,8 +7,8 @@ public class Purchase {
     private final int money;
 
     Purchase(String purchaseInput) {
-        validate(purchaseInput);
-        this.money = convertInt(purchaseInput);
+        validate(purchaseInput.trim());
+        this.money = convertInt(purchaseInput.trim());
     }
 
     public int numberOfPieces() {

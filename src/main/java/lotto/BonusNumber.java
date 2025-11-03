@@ -5,7 +5,7 @@ public class BonusNumber {
 
     BonusNumber(String numberInput, WinningNumber winningNumber) {
         validate(numberInput, winningNumber);
-        this.number = Integer.parseInt(numberInput);
+        this.number = Integer.parseInt(numberInput.trim());
     }
 
     public int number() {
@@ -14,7 +14,7 @@ public class BonusNumber {
 
     private void validate(String bonusInput, WinningNumber winningNumber) {
         try {
-            int converted = Integer.parseInt(bonusInput);
+            int converted = Integer.parseInt(bonusInput.trim());
             validateRange(converted);
             validateDistinct(converted, winningNumber);
         } catch (NumberFormatException e) {
