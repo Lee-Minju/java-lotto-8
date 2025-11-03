@@ -20,4 +20,8 @@ public class LottoResultDto {
     public double yield() {
         return yield;
     }
+
+    public long prize() {
+        return totalPrize;
+    }
 }

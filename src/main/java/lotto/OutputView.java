@@ -43,10 +43,10 @@ public class OutputView {
     private String makeResultFormat(Result rank, int count) {
         String format = "";
         if(rank.equals(Result.SECOND)) {
-            format = rank.matchCount() + "개 일치, 보너스 볼 일치 (" + nf.format(rank.prize()) + ") - " + count + "개";
+            format = rank.matchCount() + "개 일치, 보너스 볼 일치 (" + nf.format(rank.prize()) + "원) - " + count + "개";
             return format;
         }
-        format = rank.matchCount() + "개 일치 (" + nf.format(rank.prize()) + ") - " + count + "개";
+        format = rank.matchCount() + "개 일치 (" + nf.format(rank.prize()) + "원) - " + count + "개";
         return format;
     }
 }

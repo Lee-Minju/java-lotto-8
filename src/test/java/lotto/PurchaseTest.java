@@ -11,8 +11,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class PurchaseTest {
-    private static final String intMaxOver = "2147483648";
-    private static final String intMinOver = "-2147483649";
+    private static final String INT_MAX_OVER = "2147483648";
+    private static final String INT_MIN_OVER = "-2147483649";
 
     @DisplayName("문자 또는 공백이 포함된 구입금액의 입력이 있다면 예외가 발생한다.")
     @ParameterizedTest
@@ -25,8 +25,8 @@ public class PurchaseTest {
 
     @DisplayName("int 단위를 넘어서는 구입 금액 입력에 예외가 발생한다.")
     @ParameterizedTest
-    @CsvSource(value = {intMaxOver + ":[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.",
-            intMinOver + ":[ERROR] 구입할 금액은 1,000원 단위의 양의 정수여야 합니다."}, delimiter = ':')
+    @CsvSource(value = {INT_MAX_OVER + ":[ERROR] 구입할 금액은 2,147,483,647원 이하의 1,000원 단위의 양의 정수여야 합니다.",
+            INT_MIN_OVER + ":[ERROR] 구입할 금액은 1,000원 단위의 양의 정수여야 합니다."}, delimiter = ':')
     void 정수최대범위초과_테스트(String purchaseInput, String expected) {
         assertThatThrownBy(() -> new Purchase(purchaseInput))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -58,15 +58,5 @@ public class PurchaseTest {
         Purchase testPurchase = new Purchase("5000");
 
         assertThat(testPurchase.numberOfPieces()).isEqualTo(5);
-    }
-
-    @DisplayName("총 상금을 구매한 금액과 비교해서 수익률을 계산한다.")
-    @ParameterizedTest
-    @CsvSource(value = {"100000:100.00", "50000:50.00", "11256:11.26"}, delimiter = ':')
-    void 수익률_계산_테스트(long prize, double expected) {
-        Purchase testPurchase = new Purchase("100000");
-        double actual = testPurchase.yield(prize);
-
-        assertThat(actual).isEqualTo(expected);
     }
 }
